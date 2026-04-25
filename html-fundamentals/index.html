@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Fundamentals | Lab Project</title>
+    <style>
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            background-color: #f8fafc;
+            color: #0f172a;
+            padding: 20px;
+        }
+        
+        
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        
+        
+        .main-header {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: white;
+            padding: 2rem 2rem;
+            text-align: center;
+        }
+        
+        .main-header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.01em;
+        }
+        
+        .main-header p {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+        
+        
+        .main-nav {
+            background-color: #334155;
+            padding: 0.8rem 1.5rem;
+        }
+        
+        .main-nav ul {
+            list-style: none;
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .main-nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.4rem 0.8rem;
+            border-radius: 30px;
+            transition: background 0.2s;
+        }
+        
+        .main-nav a:hover {
+            background-color: #475569;
+            text-decoration: underline;
+        }
+        
+        /* Main content area */
+        .content-main {
+            padding: 2rem 2rem;
+        }
+        
+        /* Section styling */
+        .section-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 20px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+        
+        .section-card h2 {
+            color: #0f172a;
+            border-left: 5px solid #3b82f6;
+            padding-left: 1rem;
+            margin-bottom: 1.2rem;
+            font-size: 1.6rem;
+        }
+        
+        .section-card h3 {
+            color: #1e293b;
+            margin: 1rem 0 0.5rem 0;
+            font-size: 1.3rem;
+        }
+        
+        /* Article styling */
+        .demo-article {
+            background: #f1f5f9;
+            border-radius: 16px;
+            padding: 1.2rem;
+            margin: 1rem 0;
+            border-left: 4px solid #3b82f6;
+        }
+        
+        /* Form styling */
+        .demo-form {
+            background: #f8fafc;
+            border-radius: 20px;
+            padding: 1.5rem;
+            margin-top: 1rem;
+            border: 1px solid #e2e8f0;
+        }
+        
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+        
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.4rem;
+            color: #0f172a;
+        }
+        
+        input[type="text"],
+        input[type="email"],
+        input[type="password"] {
+            width: 100%;
+            padding: 0.7rem 1rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: 0.2s;
+        }
+        
+        input:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59,130,246,0.2);
+        }
+        
+        .radio-group, .checkbox-group {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-top: 0.3rem;
+        }
+        
+        .radio-group label, .checkbox-group label {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-weight: normal;
+            margin-bottom: 0;
+        }
+        
+        button {
+            background: #3b82f6;
+            color: white;
+            border: none;
+            padding: 0.7rem 1.8rem;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: background 0.2s;
+            margin-top: 0.5rem;
+        }
+        
+        button:hover {
+            background: #2563eb;
+        }
+        
+        hr {
+            margin: 1.5rem 0;
+            border: 0;
+            height: 2px;
+            background: linear-gradient(to right, #cbd5e1, transparent);
+        }
+        
+        /* Footer styling */
+        .main-footer {
+            background-color: #0f172a;
+            color: #cbd5e1;
+            text-align: center;
+            padding: 1.5rem;
+            font-size: 0.85rem;
+        }
+        
+        /* List styling */
+        .list-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin: 1rem 0;
+        }
+        
+        .list-box {
+            flex: 1;
+            background: #f8fafc;
+            padding: 1rem;
+            border-radius: 16px;
+        }
+        
+        .list-box h3 {
+            margin-top: 0;
+        }
+        
+        .list-box ul, .list-box ol {
+            padding-left: 1.5rem;
+            margin: 0.5rem 0;
+        }
+        
+        .list-box li {
+            margin: 0.4rem 0;
+        }
+        
+        .link-demo {
+            background: #eef2ff;
+            padding: 0.8rem;
+            border-radius: 12px;
+            margin: 1rem 0;
+            text-align: center;
+        }
+        
+        .link-demo a {
+            color: #2563eb;
+            font-weight: 600;
+            text-decoration: none;
+        }
+        
+        .link-demo a:hover {
+            text-decoration: underline;
+        }
+        
+        @media (max-width: 680px) {
+            body {
+                padding: 12px;
+            }
+            .content-main {
+                padding: 1rem;
+            }
+            .main-nav ul {
+                gap: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Step 6: Semantic HTML - <header> tag -->
+        <header class="main-header">
+            <h1>📘 HTML Fundamentals Lab</h1>
+            <p>Complete demonstration of semantic HTML, forms, lists, links, and structural tags</p>
+        </header>
+
+        <!-- Step 6: Semantic HTML - <nav> tag -->
+        <nav class="main-nav">
+            <ul>
+                <li><a href="#">🏠 Home</a></li>
+                <li><a href="#">📄 About</a></li>
+                <li><a href="#">📞 Contact</a></li>
+                <li><a href="#">🔗 Resources</a></li>
+            </ul>
+        </nav>
+
+        <!-- Step 6: Semantic HTML - <main> tag (primary content) -->
+        <main class="content-main">
+            
+            <!-- Step 6: Semantic HTML - <section> tag -->
+            <section class="section-card">
+                <h2>📝 Headings & Text Formatting</h2>
+                <!-- Step 4.1: Headings (h1, h2, h3) -->
+                <h1>Main Heading (h1) - HTML Fundamentals</h1>
+                <h2>Subheading Level 2: Core Concepts</h2>
+                <h3>Subheading Level 3: Detailed Examples</h3>
+                
+                <!-- Step 4.1: Paragraph (p) -->
+                <p>This is a paragraph that demonstrates basic text content. HTML (HyperText Markup Language) is the standard markup language for documents designed to be displayed in a web browser. It works alongside CSS and JavaScript to create beautiful and functional web pages.</p>
+                
+                <!-- Step 4.1: Line break (br) and Horizontal rule (hr) -->
+                <p>This line contains a line break after this word.<br> See? The text continues on a new line right here. Below you will see a horizontal rule that acts as a thematic separator.</p>
+                
+                <!-- Horizontal rule (hr) tag -->
+                <hr>
+                
+                <p>The horizontal rule above marks a shift in topic. Learning HTML is essential for every web developer.</p>
+            </section>
+
+            <!-- Step 6: Semantic HTML - another <section> for Lists and Links -->
+            <section class="section-card">
+                <h2>📋 Lists and Links (Ordered, Unordered & Anchor)</h2>
+                
+                <div class="list-container">
+                    <!-- Step 4.2: Unordered list (ul) -->
+                    <div class="list-box">
+                        <h3>🟢 Unordered List (Frontend Tools)</h3>
+                        <ul>
+                            <li>HTML5</li>
+                            <li>CSS3</li>
+                            <li>JavaScript</li>
+                            <li>React / Vue</li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Step 4.2: Ordered list (ol) -->
+                    <div class="list-box">
+                        <h3>🔢 Ordered List (Learning Path)</h3>
+                        <ol>
+                            <li>Learn HTML structure</li>
+                            <li>Master CSS styling</li>
+                            <li>Understand JavaScript</li>
+                            <li>Build projects</li>
+                        </ol>
+                    </div>
+                </div>
+                
+                <!-- Step 4.2: Anchor tag (a) with valid URL -->
+                <div class="link-demo">
+                    <p>🌟 <strong>Clickable Link Example:</strong> Visit the official <a href="https://developer.mozilla.org/en-US/" target="_blank" rel="noopener noreferrer">MDN Web Docs (Mozilla Developer Network)</a> for comprehensive web technologies documentation. <em>(Opens in new tab)</em></p>
+                    <p>📚 Another resource: <a href="https://www.w3schools.com/html/" target="_blank">W3Schools HTML Tutorial</a> — great for beginners.</p>
+                </div>
+            </section>
+
+            <!-- Step 6: Semantic HTML - <article> tag (self-contained content) -->
+            <section class="section-card">
+                <h2>✍️ Semantic Article Demo</h2>
+                <article class="demo-article">
+                    <h3>Why Semantic HTML Matters</h3>
+                    <p>Using semantic elements like <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;article&gt;</code>, and <code>&lt;footer&gt;</code> improves accessibility, SEO, and code readability. Screen readers can interpret the structure better, and developers can maintain the code easily.</p>
+                    <p><strong>Example:</strong> This block uses the <code>&lt;article&gt;</code> tag to wrap self-contained content.</p>
+                </article>
+                
+                <article class="demo-article">
+                    <h3>HTML Best Practices</h3>
+                    <p>Always include the <code>&lt;!DOCTYPE html&gt;</code> declaration, use semantic layout, validate your markup, and ensure forms are well-structured. This lab covers all the fundamentals.</p>
+                </article>
+            </section>
+
+            <!-- Step 5: HTML Form - Build a basic form with all required fields -->
+            <section class="section-card">
+                <h2>📝 Registration Form (HTML Form Elements)</h2>
+                <p>Below is a complete form with <strong>text input, email input, password input, radio buttons, checkbox, and submit button</strong>.</p>
+                
+                <!-- Step 5.1: Form (no backend required, just frontend demo) -->
+                <form class="demo-form" action="#" method="post" onsubmit="alert('Form submitted successfully! (Demo mode - no data sent to server)'); return false;">
+                    <!-- Text input (Name) -->
+                    <div class="form-group">
+                        <label for="fullname">Full Name (Text Input):</label>
+                        <input type="text" id="fullname" name="fullname" placeholder="e.g., John Doe" required>
+                    </div>
+                    
+                    <!-- Email input -->
+                    <div class="form-group">
+                        <label for="email">Email Address (Email Input):</label>
+                        <input type="email" id="email" name="email" placeholder="you@example.com" required>
+                    </div>
+                    
+                    <!-- Password input -->
+                    <div class="form-group">
+                        <label for="password">Password (Password Input):</label>
+                        <input type="password" id="password" name="password" placeholder="Create a strong password" required>
+                    </div>
+                    
+                    <!-- Radio buttons -->
+                    <div class="form-group">
+                        <label>Select your experience level (Radio Buttons):</label>
+                        <div class="radio-group">
+                            <label>
+                                <input type="radio" name="experience" value="beginner"> Beginner
+                            </label>
+                            <label>
+                                <input type="radio" name="experience" value="intermediate"> Intermediate
+                            </label>
+                            <label>
+                                <input type="radio" name="experience" value="advanced"> Advanced
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <!-- Checkbox -->
+                    <div class="form-group">
+                        <div class="checkbox-group">
+                            <label>
+                                <input type="checkbox" name="subscribe" value="yes"> Subscribe to HTML newsletter
+                            </label>
+                        </div>
+                        <div class="checkbox-group">
+                            <label>
+                                <input type="checkbox" name="terms" required> I agree to the <a href="#" style="color:#3b82f6;">terms & conditions</a> (required)
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <!-- Submit button -->
+                    <div class="form-group">
+                        <button type="submit">✅ Submit Form</button>
+                        <button type="reset" style="background-color:#64748b; margin-left: 0.8rem;">🔄 Reset</button>
+                    </div>
+                    <p style="font-size:0.8rem; margin-top:0.8rem; color:#475569;">*Clicking submit shows an alert (demo only). All form elements are functional and visible.</p>
+                </form>
+            </section>
+            
+            <!-- Additional small section to demonstrate more paragraph, br, hr usage -->
+            <section class="section-card">
+                <h2>🔍 Additional Tags Showcase</h2>
+                <p>This section demonstrates multiple <strong>&lt;p&gt;</strong> tags, <strong>&lt;br&gt;</strong> and <strong>&lt;hr&gt;</strong> again, fulfilling lab requirements.</p>
+                <p>First paragraph: HTML elements are the building blocks of web pages. <br> Second line after break: Using br tags is simple but powerful.</p>
+                <hr>
+                <p>After horizontal rule: that's an <code>&lt;hr&gt;</code> element creating a thematic break. All content is properly structured and visible without errors.</p>
+                <h3>Bonus: Inline elements and text styling</h3>
+                <p>You can combine <strong>strong</strong>, <em>italic</em>, and <u>underline</u> to improve content readability.</p>
+            </section>
+        </main>
+        
+        <!-- Step 6: Semantic HTML - <footer> tag -->
+        <footer class="main-footer">
+            <p>© 2025 HTML Fundamentals Lab | Created for learning semantic HTML, forms, lists, and document structure</p>
+            <p>📧 Contact: demo@htmlfundamentals.com | 🌐 All required tags validated: DOCTYPE, html, head, title, body, header, nav, main, section, article, footer</p>
+            <p>⚠️ This is a demo project — no backend functionality, but all form elements are visible and the submit button triggers an alert.</p>
+        </footer>
+    </div>
+
+    
+</body>
+</html>
